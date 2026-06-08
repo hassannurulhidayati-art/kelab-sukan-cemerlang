@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelab Sukan Cemerlang</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+color:#333;
+transition: 0.3s;
+}
+
+header{
+background: linear-gradient(135deg, #0d6efd, #0a58ca); /* Gradasi Biru Premium */
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+transition:0.3s;
+cursor: pointer;
+position: relative;
+padding: 5px 0;
+}
+
+/* Garisan bawah moden bila hover menu */
+nav a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: 0;
+left: 0;
+background-color: #ffd700;
+transition: 0.3s;
+}
+
+nav a:hover::after, nav a.active::after {
+width: 100%;
+}
+
+nav a:hover, nav a.active{
+color:#ffd700;
+}
+
+/* --- FORMAT ELEMEN HALAMAN --- */
+.hero{
+min-height:70vh;
+background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:40px 20px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.hero-btn{
+padding:15px 35px;
+background: linear-gradient(135deg, #ffc107, #ffb300); /* Butang Gradasi Kuning */
+border:none;
+border-radius:30px; /* Lebih bulat & moden */
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+color:#333;
+text-decoration:none;
+display:inline-block;
+transition:0.3s;
+box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+}
+
+.hero-btn:hover{
+transform:translateY(-3px);
+box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+}
+
+section{
+padding:70px 40px;
+}
+
+.title{
+text-align:center;
+margin-bottom:40px;
+font-size:35px;
+color:#0d6efd;
+font-weight: 700;
+position: relative;
+}
+
+.about{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:1.8;
+font-size:18px;
+background: rgba(255, 255, 255, 0.8); /* Efek Kaca lembut */
+padding: 30px;
+border-radius: 15px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+backdrop-filter: blur(5px);
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top: 30px;
+}
+
+.box{
+background: white;
+width:250px;
+padding:30px;
+text-align:center;
+border-radius:15px;
+box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+transition: 0.3s;
+border: 1px solid rgba(0,0,0,0.02);
+}
+
+.box:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 25px rgba(13, 110, 253, 0.15);
+}
+
+.box h3{
+font-size:40px;
+color:#0d6efd;
+font-weight: 800;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-bottom: 50px;
+}
+
+.card{
+background: white;
+width:300px;
+padding:30px;
+border-radius:15px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+transition:.4s;
+text-align:center;
+border: 1px solid rgba(0,0,0,0.02);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow: 0 15px 30px rgba(13, 110, 253, 0.15);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#0d6efd;
+}
+
+/* --- REKA BENTUK JADUAL (TABLE) --- */
+.table-container {
+max-width: 850px;
+margin: auto;
+overflow-x: auto;
+background: white;
+padding: 25px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+text-align: center;
+}
+
+th, td {
+padding: 18px;
+border-bottom: 1px solid #eee;
+}
+
+th {
+background: linear-gradient(135deg, #0d6efd, #0a58ca);
+color: white;
+font-weight: bold;
+font-size: 16px;
+}
+
+table tr:first-child th:first-child { border-top-left-radius: 8px; }
+table tr:first-child th:last-child { border-top-right-radius: 8px; }
+
+tr {
+transition: 0.2s;
+}
+
+tr:hover {
+background-color: #f8fafc;
+transform: scale(1.01);
+box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.gallery img{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:15px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+transition: 0.3s;
+}
+
+.gallery img:hover {
+transform: scale(1.03);
+box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.countdown{
+text-align:center;
+font-size:35px;
+font-weight:bold;
+color:#0d6efd;
+margin-top: 20px;
+background: rgba(13, 110, 253, 0.05);
+padding: 20px;
+display: inline-block;
+border-radius: 10px;
+left: 50%;
+transform: translateX(-50%);
+position: relative;
+}
+
+.contact, .box-form{
+max-width:600px;
+margin:auto;
+background: white;
+padding: 40px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.contact form, .box-form form{
+display:flex;
+flex-direction:column;
+}
+
+.contact input, .contact textarea, .box-form input, .box-form select{
+padding:15px;
+margin:12px 0;
+border:1px solid #e2e8f0;
+border-radius:10px;
+font-size: 15px;
+background: #f8fafc;
+transition: 0.3s;
+}
+
+.contact input:focus, .contact textarea:focus, .box-form input:focus {
+outline: none;
+border-color: #0d6efd;
+background: white;
+box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+}
+
+.contact button, .box-form button{
+padding:15px;
+background: linear-gradient(135deg, #0d6efd, #0a58ca);
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size: 16px;
+font-weight: bold;
+transition: 0.3s;
+box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+.contact button:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+}
+
+.box-form button {
+background: linear-gradient(135deg, #ffc107, #ffb300);
+color: #333;
+box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.box-form button:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+}
+
+.dark-btn{
+display:block;
+margin:auto;
+padding:15px 30px;
+background:#1e1e1e;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight: bold;
+transition: 0.3s;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.dark-btn:hover {
+transform: scale(1.05);
+background: black;
+}
+
+footer{
+background:#111;
+color:#aaa;
+text-align:center;
+padding:30px;
+margin-top: 50px;
+border-top: 3px solid #0d6efd;
+}
+
+.footer-socials {
+margin-top: 15px;
+}
+
+.footer-socials a {
+color: #ffc107;
+text-decoration: none;
+margin: 0 12px;
+font-size: 14px;
+font-weight: bold;
+transition: 0.3s;
+}
+
+.footer-socials a:hover {
+color: white;
+text-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+/* --- TEMA GELAP --- */
+.dark-mode{
+background:#0f172a; /* Biru Gelap Premium */
+color:#f1f5f9;
+}
+
+.dark-mode .card, .dark-mode .box, .dark-mode .contact, .dark-mode .box-form, .dark-mode .table-container, .dark-mode .about{
+background:#1e293b;
+color:#f1f5f9;
+border: 1px solid rgba(255,255,255,0.05);
+}
+
+.dark-mode tr:hover {
+background-color: #334155;
+}
+
+.dark-mode td {
+border-bottom: 1px solid #334155;
+color: #cbd5e1;
+}
+
+.dark-mode header{
+background:#020617;
+}
+
+.dark-mode input, .dark-mode textarea, .dark-mode select {
+background: #0f172a;
+color: white;
+border: 1px solid #334155;
+}
+
+.dark-mode .countdown {
+background: rgba(255, 255, 255, 0.05);
+color: #ffc107;
+}
+
+@media(max-width:768px){
+header{
+flex-direction:column;
+gap: 15px;
+}
+.hero h1{
+font-size:35px;
+}
+.hero p{
+font-size:16px;
+}
+}
+
+/* --- SISTEM PAPARAN DINAMIK --- */
+.page-section {
+display: none;
+}
+
+.page-section.active-page {
+display: block;
+animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">🏆 Kelab Sukan Cemerlang</div>
+
+<nav>
+<a onclick="tukarHalaman('utama', this)" class="active">Utama</a>
+<a onclick="tukarHalaman('tentang', this)">Tentang</a>
+<a onclick="tukarHalaman('sukan', this)">Sukan</a>
+<a onclick="tukarHalaman('galeri', this)">Galeri</a>
+<a onclick="tukarHalaman('hubungi', this)">Hubungi</a>
+</nav>
+</header>
+
+<main>
+
+    <div id="page-utama" class="page-section active-page">
+        <section class="hero">
+            <h1>Kelab Sukan Cemerlang</h1>
+            <p>Membentuk Pelajar Aktif, Sihat dan Berdaya Saing</p>
+            <button class="hero-btn" onclick="tukarHalaman('pendaftaran')">Sertai Sekarang</button>
+        </section>
+
+        <section>
+            <h2 class="title">Statistik Kelab</h2>
+            <div class="stats">
+                <div class="box"><h3>500+</h3><p>Ahli Aktif</p></div>
+                <div class="box"><h3>20</h3><p>Jurulatih</p></div>
+                <div class="box"><h3>15</h3><p>Acara Tahunan</p></div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="title">Countdown Kejohanan Sukan</h2>
+            <div id="countdown" class="countdown"></div>
+        </section>
+
+        <section>
+            <h2 class="title">Tetapan Paparan</h2>
+            <button class="dark-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        </section>
+    </div>
+
+    <div id="page-tentang" class="page-section">
+        <section>
+            <h2 class="title">Tentang Kami</h2>
+            <div class="about">
+                Kelab Sukan Cemerlang ditubuhkan untuk menggalakkan penglibatan pelajar dalam aktiviti sukan serta membentuk semangat kerjasama, disiplin dan gaya hidup sihat. Pelbagai program dan pertandingan dianjurkan sepanjang tahun.
+            </div>
+        </section>
+    </div>
+
+    <div id="page-sukan" class="page-section">
+        <section>
+            <h2 class="title">Sukan Popular</h2>
+            <div class="cards">
+                <div class="card"><h3>⚽ Bola Sepak</h3><p>Latihan mingguan dan kejohanan tahunan.</p></div>
+                <div class="card"><h3>🏸 Badminton</h3><p>Pertandingan antara pelajar setiap semester.</p></div>
+                <div class="card"><h3>🏃 Larian</h3><p>Program kecergasan dan larian amal.</p></div>
+            </div>
+
+            <h2 class="title" style="margin-top: 40px;">Jadual Latihan Mingguan</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Sukan</th>
+                            <th>Hari</th>
+                            <th>Masa</th>
+                            <th>Tempat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>⚽ Bola Sepak</td>
+                            <td>Selasa & Khamis</td>
+                            <td>5:00 PM - 7:00 PM</td>
+                            <td>Padang Utama A</td>
+                        </tr>
+                        <tr>
+                            <td>🏸 Badminton</td>
+                            <td>Rabu</td>
+                            <td>8:00 PM - 10:00 PM</td>
+                            <td>Dewan Serbaguna</td>
+                        </tr>
+                        <tr>
+                            <td>🏃 Larian</td>
+                            <td>Sabtu</td>
+                            <td>7:30 AM - 9:30 AM</td>
+                            <td>Trek Sukan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-galeri" class="page-section">
+        <section>
+            <h2 class="title">Galeri Aktiviti</h2>
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80">
+            </div>
+        </section>
+    </div>
+
+    <div id="page-hubungi" class="page-section">
+        <section>
+            <h2 class="title">Hubungi Kami</h2>
+            <div class="contact">
+                <form onsubmit="alert('Mesej berjaya dihantar!'); return false;">
+                    <input type="text" placeholder="Nama" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea rows="5" placeholder="Mesej" required></textarea>
+                    <button type="submit">Hantar</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-pendaftaran" class="page-section">
+        <section>
+            <h2 class="title">Borang Pendaftaran Ahli</h2>
+            <div class="box-form">
+                <form onsubmit="alert('Pendaftaran berjaya dihantar!'); tukarHalaman('utama'); return false;">
+                    <input type="text" placeholder="Nama Penuh" required>
+                    <input type="text" placeholder="Nombor Matrik / ID Pelajar" required>
+                    <select required>
+                        <option value="">Pilih Sukan Diminati</option>
+                        <option>Bola Sepak</option>
+                        <option>Badminton</option>
+                        <option>Larian</option>
+                    </select>
+                    <button type="submit">Hantar Pendaftaran</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<footer>
+<p>© 2026 Kelab Sukan Cemerlang | Projek Amali Web Design</p>
+<div class="footer-socials">
+    <a href="#">Instagram</a> | 
+    <a href="#">Facebook</a> | 
+    <a href="#">TikTok</a>
+</div>
+</footer>
+
+<script>
+function tukarHalaman(idHalaman, elemenMenu) {
+    var semuaBahagian = document.querySelectorAll('.page-section');
+    semuaBahagian.forEach(function(bahagian) {
+        bahagian.classList.remove('active-page');
+    });
+
+    document.getElementById('page-' + idHalaman).classList.add('active-page');
+
+    if (elemenMenu) {
+        var semuaMenu = document.querySelectorAll('nav a');
+        semuaMenu.forEach(function(menu) {
+            menu.classList.remove('active');
+        });
+        elemenMenu.classList.add('active');
+    } else {
+        var semuaMenu = document.querySelectorAll('nav a');
+        semuaMenu.forEach(function(menu) {
+            menu.classList.remove('active');
+            if(menu.innerText.toLowerCase() === idHalaman) {
+                menu.classList.add('active');
+            }
+        });
+    }
+    window.scrollTo(0,0);
+}
+
+function toggleDarkMode(){
+document.body.classList.toggle("dark-mode");
+}
+
+var eventDate = new Date("December 31, 2026 08:00:00").getTime();
+
+setInterval(function(){
+var now = new Date().getTime();
+var distance = eventDate - now;
+
+var days = Math.floor(distance/(1000*60*60*24));
+var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance%(1000*60))/(1000*60));
+var seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+days+" Hari "+ hours+" Jam "+ minutes+" Minit "+ seconds+" Saat";
+},1000);
+</script>
+
+</body>
+</html>
